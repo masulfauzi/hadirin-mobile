@@ -35,7 +35,9 @@ class PrimaryButton extends StatelessWidget {
             child: CircularProgressIndicator(
               strokeWidth: 2.5,
               valueColor: AlwaysStoppedAnimation<Color>(
-                variant == PrimaryButtonVariant.filled ? Colors.white : baseColor,
+                variant == PrimaryButtonVariant.filled
+                    ? Colors.white
+                    : baseColor,
               ),
             ),
           )
@@ -51,7 +53,9 @@ class PrimaryButton extends StatelessWidget {
                 label,
                 style: AppTextStyles.bodyLg.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: variant == PrimaryButtonVariant.filled ? Colors.white : baseColor,
+                  color: variant == PrimaryButtonVariant.filled
+                      ? Colors.white
+                      : baseColor,
                 ),
               ),
             ],
@@ -64,8 +68,13 @@ class PrimaryButton extends StatelessWidget {
         child: OutlinedButton(
           onPressed: disabled ? null : onPressed,
           style: OutlinedButton.styleFrom(
-            side: BorderSide(color: disabled ? AppColors.outline : baseColor, width: 2),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
+            side: BorderSide(
+              color: disabled ? AppColors.outline : baseColor,
+              width: 2,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadius.md),
+            ),
             foregroundColor: baseColor,
           ),
           child: child,
@@ -83,7 +92,9 @@ class PrimaryButton extends StatelessWidget {
           disabledBackgroundColor: AppColors.outline,
           elevation: 2,
           shadowColor: baseColor.withValues(alpha: 0.3),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
         ),
         child: child,
       ),

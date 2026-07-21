@@ -35,7 +35,10 @@ class StatusChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: AppTextStyles.labelMd.copyWith(color: colors.fg, fontWeight: FontWeight.w600),
+        style: AppTextStyles.labelMd.copyWith(
+          color: colors.fg,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }

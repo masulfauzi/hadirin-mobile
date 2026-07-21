@@ -4,10 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hadirin_mobile/main.dart';
 
 void main() {
-  testWidgets('HadirinApp menampilkan halaman demo widget', (WidgetTester tester) async {
+  testWidgets('HadirinApp menampilkan splash screen di awal', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const ProviderScope(child: HadirinApp()));
+    await tester.pump();
 
-    expect(find.text('Widget Demo'), findsOneWidget);
-    expect(find.text('Presensi Hari Ini'), findsOneWidget);
+    expect(find.text('Hadir.in'), findsOneWidget);
+    expect(find.text('Presensi Mudah, Kerja Produktif'), findsOneWidget);
   });
 }

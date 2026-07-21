@@ -48,56 +48,56 @@ class AppTextStyles {
   AppTextStyles._();
 
   static TextStyle get display => GoogleFonts.inter(
-        fontSize: 30,
-        fontWeight: FontWeight.w700,
-        height: 38 / 30,
-        letterSpacing: -0.02 * 30,
-        color: AppColors.onSurface,
-      );
+    fontSize: 30,
+    fontWeight: FontWeight.w700,
+    height: 38 / 30,
+    letterSpacing: -0.02 * 30,
+    color: AppColors.onSurface,
+  );
 
   static TextStyle get headlineLg => GoogleFonts.inter(
-        fontSize: 24,
-        fontWeight: FontWeight.w600,
-        height: 32 / 24,
-        letterSpacing: -0.01 * 24,
-        color: AppColors.onSurface,
-      );
+    fontSize: 24,
+    fontWeight: FontWeight.w600,
+    height: 32 / 24,
+    letterSpacing: -0.01 * 24,
+    color: AppColors.onSurface,
+  );
 
   static TextStyle get headlineMd => GoogleFonts.inter(
-        fontSize: 20,
-        fontWeight: FontWeight.w600,
-        height: 28 / 20,
-        color: AppColors.onSurface,
-      );
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+    height: 28 / 20,
+    color: AppColors.onSurface,
+  );
 
   static TextStyle get bodyLg => GoogleFonts.inter(
-        fontSize: 16,
-        fontWeight: FontWeight.w400,
-        height: 24 / 16,
-        color: AppColors.onSurface,
-      );
+    fontSize: 16,
+    fontWeight: FontWeight.w400,
+    height: 24 / 16,
+    color: AppColors.onSurface,
+  );
 
   static TextStyle get bodyMd => GoogleFonts.inter(
-        fontSize: 14,
-        fontWeight: FontWeight.w400,
-        height: 20 / 14,
-        color: AppColors.onSurfaceVariant,
-      );
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    height: 20 / 14,
+    color: AppColors.onSurfaceVariant,
+  );
 
   static TextStyle get labelMd => GoogleFonts.inter(
-        fontSize: 12,
-        fontWeight: FontWeight.w500,
-        height: 16 / 12,
-        letterSpacing: 0.01 * 12,
-        color: AppColors.onSurfaceVariant,
-      );
+    fontSize: 12,
+    fontWeight: FontWeight.w500,
+    height: 16 / 12,
+    letterSpacing: 0.01 * 12,
+    color: AppColors.onSurfaceVariant,
+  );
 
   static TextStyle get labelSm => GoogleFonts.inter(
-        fontSize: 11,
-        fontWeight: FontWeight.w600,
-        height: 16 / 11,
-        color: AppColors.slate,
-      );
+    fontSize: 11,
+    fontWeight: FontWeight.w600,
+    height: 16 / 11,
+    color: AppColors.slate,
+  );
 }
 
 class AppTheme {
@@ -132,12 +132,17 @@ class AppTheme {
         elevation: 0,
         centerTitle: false,
         iconTheme: const IconThemeData(color: AppColors.onSurface),
-        titleTextStyle: AppTextStyles.headlineMd.copyWith(color: AppColors.primaryDark),
+        titleTextStyle: AppTextStyles.headlineMd.copyWith(
+          color: AppColors.primaryDark,
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surface,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: const BorderSide(color: AppColors.outline, width: 1),

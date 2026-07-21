@@ -18,7 +18,8 @@ class DateFormatter {
   static String time(DateTime date) => _time.format(date);
 
   /// Contoh: "JUL"
-  static String monthShort(DateTime date) => _dayMonthShort.format(date).toUpperCase();
+  static String monthShort(DateTime date) =>
+      _dayMonthShort.format(date).toUpperCase();
 
   static String monthKey(DateTime date) => DateFormat('yyyy-MM').format(date);
 }
