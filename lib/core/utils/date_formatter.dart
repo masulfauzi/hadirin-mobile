@@ -7,6 +7,7 @@ class DateFormatter {
   static final DateFormat _monthYear = DateFormat('MMMM yyyy', 'id_ID');
   static final DateFormat _time = DateFormat.Hm('id_ID');
   static final DateFormat _dayMonthShort = DateFormat('MMM', 'id_ID');
+  static final DateFormat _shortDate = DateFormat('d MMM yyyy', 'id_ID');
 
   /// Contoh: "Jumat, 10 Jul"
   static String fullDate(DateTime date) => _fullDate.format(date);
@@ -22,4 +23,10 @@ class DateFormatter {
       _dayMonthShort.format(date).toUpperCase();
 
   static String monthKey(DateTime date) => DateFormat('yyyy-MM').format(date);
+
+  /// Contoh: "2026-07-22"
+  static String isoDate(DateTime date) => DateFormat('yyyy-MM-dd').format(date);
+
+  /// Contoh: "22 Jul 2026"
+  static String shortDate(DateTime date) => _shortDate.format(date);
 }
