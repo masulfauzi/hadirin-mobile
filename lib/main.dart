@@ -4,6 +4,10 @@ import 'package:hadirin_mobile/core/api/api_client.dart';
 import 'package:hadirin_mobile/core/theme/app_theme.dart';
 import 'package:hadirin_mobile/features/auth/screens/login_screen.dart';
 import 'package:hadirin_mobile/features/home/screens/home_screen.dart';
+import 'package:hadirin_mobile/features/ijin/screens/daftar_ijin_screen.dart';
+import 'package:hadirin_mobile/features/presensi/screens/camera_screen.dart';
+import 'package:hadirin_mobile/features/profil/screens/profil_screen.dart';
+import 'package:hadirin_mobile/features/rekap/screens/rekap_screen.dart';
 import 'package:hadirin_mobile/features/splash/splash_screen.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -28,6 +32,18 @@ class HadirinApp extends StatelessWidget {
         '/splash': (context) => const SplashScreen(),
         '/login': (context) => const LoginScreen(),
         '/home': (context) => const HomeScreen(),
+        '/rekap': (context) => const RekapScreen(),
+        '/ijin': (context) => const DaftarIjinScreen(),
+        '/profil': (context) => const ProfilScreen(),
+      },
+      onGenerateRoute: (settings) {
+        if (settings.name == '/presensi/camera') {
+          final mode = settings.arguments as String? ?? 'masuk';
+          return MaterialPageRoute(
+            builder: (context) => CameraScreen(mode: mode),
+          );
+        }
+        return null;
       },
     );
   }
