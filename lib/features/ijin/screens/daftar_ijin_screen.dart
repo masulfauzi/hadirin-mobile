@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hadirin_mobile/core/theme/app_theme.dart';
 import 'package:hadirin_mobile/core/utils/date_formatter.dart';
+import 'package:hadirin_mobile/core/utils/error_translator.dart';
 import 'package:hadirin_mobile/features/ijin/models/ijin_model.dart';
 import 'package:hadirin_mobile/features/ijin/providers/ijin_provider.dart';
 import 'package:hadirin_mobile/features/ijin/screens/pengajuan_ijin_screen.dart';
@@ -47,8 +48,10 @@ class DaftarIjinScreen extends ConsumerWidget {
         onRefresh: () async => ref.invalidate(ijinListProvider),
         child: ijinList.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) =>
-              _IjinError(onRetry: () => ref.invalidate(ijinListProvider)),
+          error: (error, _) => _IjinError(
+            error: error,
+            onRetry: () => ref.invalidate(ijinListProvider),
+          ),
           data: (items) => _IjinListView(items: items),
         ),
       ),
@@ -61,8 +64,9 @@ class DaftarIjinScreen extends ConsumerWidget {
 }
 
 class _IjinError extends StatelessWidget {
-  const _IjinError({required this.onRetry});
+  const _IjinError({required this.error, required this.onRetry});
 
+  final Object error;
   final VoidCallback onRetry;
 
   @override
@@ -76,7 +80,7 @@ class _IjinError extends StatelessWidget {
             const Icon(Icons.error_outline, color: AppColors.error, size: 40),
             const SizedBox(height: AppSpacing.inlineGap),
             Text(
-              'Gagal memuat daftar ijin.',
+              translateApiError(error),
               style: AppTextStyles.bodyMd.copyWith(color: AppColors.error),
               textAlign: TextAlign.center,
             ),

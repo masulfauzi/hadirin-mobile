@@ -1,6 +1,8 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hadirin_mobile/core/theme/app_theme.dart';
+import 'package:hadirin_mobile/core/utils/error_translator.dart';
 import 'package:hadirin_mobile/features/auth/providers/auth_provider.dart';
 import 'package:hadirin_mobile/shared/widgets/app_card.dart';
 import 'package:hadirin_mobile/shared/widgets/primary_button.dart';
@@ -44,9 +46,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           );
       if (!mounted) return;
       Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
-    } catch (_) {
+    } catch (e) {
       setState(() {
-        _errorMessage = 'Email atau kata sandi salah. Silakan coba lagi.';
+        _errorMessage = (e is DioException && e.response?.statusCode == 401)
+            ? 'Email atau kata sandi salah. Silakan coba lagi.'
+            : translateApiError(e);
       });
     } finally {
       if (mounted) setState(() => _isLoading = false);

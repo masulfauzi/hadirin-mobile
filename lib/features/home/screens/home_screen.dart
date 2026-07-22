@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hadirin_mobile/core/theme/app_theme.dart';
 import 'package:hadirin_mobile/core/utils/date_formatter.dart';
+import 'package:hadirin_mobile/core/utils/error_translator.dart';
 import 'package:hadirin_mobile/features/auth/providers/auth_provider.dart';
 import 'package:hadirin_mobile/features/home/providers/home_provider.dart';
 import 'package:hadirin_mobile/features/presensi/models/presensi_model.dart';
@@ -107,6 +108,7 @@ class HomeScreen extends ConsumerWidget {
                         child: Center(child: CircularProgressIndicator()),
                       ),
                       error: (error, _) => _TodayError(
+                        error: error,
                         onRetry: () => ref.invalidate(presensiTodayProvider),
                       ),
                       data: (value) => _TodayContent(
@@ -160,8 +162,9 @@ class _GpsStatusChip extends StatelessWidget {
 }
 
 class _TodayError extends StatelessWidget {
-  const _TodayError({required this.onRetry});
+  const _TodayError({required this.error, required this.onRetry});
 
+  final Object error;
   final VoidCallback onRetry;
 
   @override
@@ -169,7 +172,7 @@ class _TodayError extends StatelessWidget {
     return Column(
       children: [
         Text(
-          'Gagal memuat status presensi hari ini.',
+          translateApiError(error),
           style: AppTextStyles.bodyMd.copyWith(color: AppColors.error),
           textAlign: TextAlign.center,
         ),

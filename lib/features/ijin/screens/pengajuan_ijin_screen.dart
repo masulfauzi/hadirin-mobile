@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hadirin_mobile/core/theme/app_theme.dart';
 import 'package:hadirin_mobile/core/utils/date_formatter.dart';
+import 'package:hadirin_mobile/core/utils/error_translator.dart';
 import 'package:hadirin_mobile/features/ijin/models/ijin_model.dart';
 import 'package:hadirin_mobile/features/ijin/providers/ijin_provider.dart';
 import 'package:hadirin_mobile/shared/widgets/app_card.dart';
@@ -83,10 +84,9 @@ class _PengajuanIjinScreenState extends ConsumerState<PengajuanIjinScreen> {
         const SnackBar(content: Text('Pengajuan ijin berhasil dikirim.')),
       );
       Navigator.of(context).pop(true);
-    } catch (_) {
+    } catch (e) {
       setState(() {
-        _errorMessage =
-            'Gagal mengirim pengajuan. Periksa koneksi internet Anda dan coba lagi.';
+        _errorMessage = translateApiError(e);
       });
     } finally {
       if (mounted) setState(() => _isSubmitting = false);

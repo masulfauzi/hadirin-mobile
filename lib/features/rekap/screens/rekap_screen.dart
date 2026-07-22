@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hadirin_mobile/core/theme/app_theme.dart';
 import 'package:hadirin_mobile/core/utils/date_formatter.dart';
+import 'package:hadirin_mobile/core/utils/error_translator.dart';
 import 'package:hadirin_mobile/features/rekap/models/rekap_item_model.dart';
 import 'package:hadirin_mobile/features/rekap/providers/rekap_provider.dart';
 import 'package:hadirin_mobile/shared/widgets/app_bottom_nav.dart';
@@ -68,8 +69,10 @@ class RekapScreen extends ConsumerWidget {
                 padding: EdgeInsets.symmetric(vertical: 48),
                 child: Center(child: CircularProgressIndicator()),
               ),
-              error: (error, _) =>
-                  _RekapError(onRetry: () => ref.invalidate(rekapListProvider)),
+              error: (error, _) => _RekapError(
+                error: error,
+                onRetry: () => ref.invalidate(rekapListProvider),
+              ),
               data: (items) => _RekapContent(items: items),
             ),
           ],
@@ -84,8 +87,9 @@ class RekapScreen extends ConsumerWidget {
 }
 
 class _RekapError extends StatelessWidget {
-  const _RekapError({required this.onRetry});
+  const _RekapError({required this.error, required this.onRetry});
 
+  final Object error;
   final VoidCallback onRetry;
 
   @override
@@ -97,7 +101,7 @@ class _RekapError extends StatelessWidget {
           const Icon(Icons.error_outline, color: AppColors.error, size: 40),
           const SizedBox(height: AppSpacing.inlineGap),
           Text(
-            'Gagal memuat rekap presensi.',
+            translateApiError(error),
             style: AppTextStyles.bodyMd.copyWith(color: AppColors.error),
             textAlign: TextAlign.center,
           ),
